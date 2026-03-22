@@ -20,7 +20,7 @@ getDownloadURL,
 deleteObject
 } from "firebase/storage"
 
-import { db, storage } from "../../lib/firebase"
+import { db, storage } from "../..//firebase"
 
 type Food={
 id?:string

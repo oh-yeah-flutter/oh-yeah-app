@@ -17,7 +17,7 @@ uploadBytes,
 getDownloadURL
 } from "firebase/storage"
 
-import { db,storage } from "../../lib/firebase"
+import { db,storage } from "../..//firebase"
 
 type Slide={
 id:string

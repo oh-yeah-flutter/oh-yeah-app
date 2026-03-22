@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { onAuthStateChanged, signOut } from "firebase/auth"
-import { auth, db } from "../lib/firebase"
+import { auth, db } from "../firebase"
 import { doc, getDoc } from "firebase/firestore"
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "firebase/auth"
 import { useRef } from "react"

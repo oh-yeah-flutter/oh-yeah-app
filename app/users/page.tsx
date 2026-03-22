@@ -1,11 +1,12 @@
 "use client"
 
 import AuthGuard from "../../components/AuthGuard"
-import { useEffect,useState } from "react"
-import { auth, db, functions, secondaryAuth } from "../../lib/firebase"
+import { useEffect, useState, FormEvent } from "react"
+
 import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, updateDoc, setDoc } from "firebase/firestore"
 import { httpsCallable } from "firebase/functions"
 import { createUserWithEmailAndPassword } from "firebase/auth"
+import { auth, db, functions } from "../../firebase"
 
 
 type User={
@@ -127,6 +128,11 @@ const addUser = async () => {
   }
 
 }
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    await addUser()
+  }
 
 const openEdit = (user:any) => {
   setEditingUser(user)
@@ -323,74 +329,81 @@ width:"400px"
 onClick={(e)=>e.stopPropagation()}
 >
 
-<h3>ユーザー追加</h3>
+<h2 style={{ marginBottom: "20px" }}>
+  ユーザー追加
+</h2>
 
-<form autoComplete="off">
+<form autoComplete="off" onSubmit={handleSubmit}>
 
-<label>名前</label>
+  <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
 
-<input
-value={newUser.name}
-onChange={(e)=>setNewUser({...newUser,name:e.target.value})}
-style={{width:"100%"}}
-/>
+    <label>名前</label>
+    <input value={newUser.name} onChange={(e)=>setNewUser({...newUser,name:e.target.value})} />
 
-<label>メール</label>
+    <label>メール</label>
+    <input
+      type="email"
+      name="random_email"
+      autoComplete="off"
+      value={newUser.email}
+      onChange={(e)=>setNewUser({...newUser,email:e.target.value})}
+    />
 
-<input
-value={newUser.email}
-onChange={(e)=>setNewUser({...newUser,email:e.target.value})}
-style={{width:"100%"}}
-autoComplete="off"
-/>
+    <label>パスワード</label>
+    <input
+      type="password"
+      name="new-password"
+      autoComplete="new-password"
+      value={newUser.password}
+      onChange={(e)=>setNewUser({...newUser,password:e.target.value})}
+    />
 
-<label>パスワード</label>
+    <label>権限</label>
+    <select
+      value={newUser.role}
+      onChange={(e)=>setNewUser({...newUser,role:e.target.value})}
+    >
+      <option value="admin">admin</option>
+      <option value="user">user</option>
+    </select>
 
-<input
-type="password"
-value={newUser.password}
-onChange={(e)=>setNewUser({...newUser,password:e.target.value})}
-style={{width:"100%"}}
-autoComplete="off"
-/>
+    <div style={{
+      display: "flex",
+      justifyContent: "space-between",
+      marginTop: "20px"
+    }}>
 
-<label>権限</label>
+      <button
+        type="button"
+        onClick={()=>setShowAdd(false)}
+        style={{
+          padding:"10px",
+          background:"#ddd",
+          border:"none",
+          borderRadius:"4px"
+        }}
+      >
+        キャンセル
+      </button>
 
-<select
-value={newUser.role}
-onChange={(e)=>setNewUser({...newUser,role:e.target.value})}
-style={{width:"100%"}}
->
+      <button
+        type="submit"
+        style={{
+          padding:"10px 20px",
+          background:"#7b5a36",
+          color:"#fff",
+          border:"none",
+          borderRadius:"4px"
+        }}
+      >
+        登録
+      </button>
 
-<option value="admin">admin</option>
-<option value="staff">staff</option>
+    </div>
 
-</select>
+  </div>
 
 </form>
-
-<div style={{
-display:"flex",
-justifyContent:"space-between",
-marginTop:"20px"
-}}>
-
-<button onClick={closeAddModal}>
-キャンセル
-</button>
-
-<button
-onClick={addUser}
-style={{
-background:"#7b5a36",
-color:"#fff",
-padding:"6px 16px"
-}}
->
-登録
-</button>
-
-</div>
 
 </div>
 

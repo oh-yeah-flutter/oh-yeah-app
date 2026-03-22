@@ -25,7 +25,7 @@
         }
       },
       "dart": {
-        "lib/firebase_options.dart": {
+        "/firebase_options.dart": {
           "projectId": "oh-yeah-9fdc6",
           "configurations": {
             "android": "1:642657130095:android:2df826001b1c10f51c9f9a",

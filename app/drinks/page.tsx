@@ -13,7 +13,7 @@ addDoc,
 doc
 } from "firebase/firestore"
 
-import { db } from "../../lib/firebase"
+import { db } from "../../firebase"
 
 type Drink={
 id?:string

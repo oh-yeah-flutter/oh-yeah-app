@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { auth, db } from "@/lib/firebase"
+import { auth, db } from "@//firebase"
 import { addDoc, collection, getDocs, orderBy, query, serverTimestamp } from "firebase/firestore"
 import { getStorage, ref, getDownloadURL } from "firebase/storage"
 
