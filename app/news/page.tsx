@@ -594,9 +594,9 @@ borderRadius:"8px",
 width:"420px"
 }}>
 
-<h3 style={{textAlign:"center", marginBottom:"15px"}}>
+<h2 style={{ marginBottom: "20px" }}>
   ニュース投稿
-</h3>
+</h2>
 
 <label>タイトル</label>
 <input
