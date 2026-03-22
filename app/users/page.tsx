@@ -39,24 +39,18 @@ const [myRole, setMyRole] = useState("")
 load users
 ----------------------- */
 
-useEffect(()=>{
+  const fetchUsers = async () => {
+    const snap = await getDocs(collection(db, "users"))
+    const list = snap.docs.map((d) => ({
+      id: d.id,
+      ...d.data(),
+    })) as User[]
+    setUsers(list)
+  }
 
-const load=async()=>{
-
-const snap=await getDocs(collection(db,"users"))
-
-const list=snap.docs.map(d=>({
-id:d.id,
-...d.data()
-})) as User[]
-
-setUsers(list)
-
-}
-
-load()
-
-},[])
+  useEffect(() => {
+    fetchUsers()
+  }, [])
 
 useEffect(() => {
 
@@ -105,13 +99,7 @@ const addUser = async () => {
     })
 
     // 再取得
-    const snap = await getDocs(collection(db, "users"))
-    const list = snap.docs.map(d => ({
-      id: d.id,
-      ...d.data()
-    })) as User[]
-
-    setUsers(list)
+    await fetchUsers()
 
     setShowAdd(false)
 
@@ -165,6 +153,8 @@ const saveEdit = async () => {
     operator: auth.currentUser?.email,
     timestamp: serverTimestamp()
   })
+
+  await fetchUsers()
 
   setShowEdit(false)
 }
