@@ -1,7 +1,7 @@
 "use client"
 
 import AuthGuard from "../../components/AuthGuard"
-import { useEffect,useState } from "react"
+import { useEffect,useState,useRef } from "react"
 import {
 collection,
 getDocs,
@@ -77,6 +77,8 @@ const [newPrice,setNewPrice]=useState("")
 
 const [showCategoryModal,setShowCategoryModal]=useState(false)
 const [newCategory,setNewCategory]=useState("")
+
+const fileRef = useRef<HTMLInputElement>(null)
 
 // =========================
 // 共通画像処理（完全版）
@@ -345,6 +347,12 @@ setPreviewImage(null)
 
 const handleCancel = () => {
   setNewFood(initialState)
+  setPreviewAdd(null)
+
+  if (fileRef.current) {
+    fileRef.current.value = ""
+  }
+
   setShowModal(false)
 }
 
@@ -899,6 +907,7 @@ style={{width:"100%"}}
 <input
 type="file"
 accept="image/*"
+ref={fileRef}
 onChange={(e)=>{
 
 if(!e.target.files) return
