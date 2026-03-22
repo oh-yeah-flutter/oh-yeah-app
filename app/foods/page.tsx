@@ -57,16 +57,18 @@ const [targetFoodId,setTargetFoodId]=useState("")
 const [newImage,setNewImage]=useState<File|null>(null)
 const [previewImage,setPreviewImage]=useState<string | null>(null)
 
-const [showAddModal,setShowAddModal]=useState(false)
+  const initialState = {
+    name: "",
+    englishName: "",
+    category: "",
+    description: "",
+    price: "",
+    image: null as File | null
+  }
 
-const [newFood,setNewFood]=useState({
-name:"",
-name_en:"",
-foodCategory:"pizza",
-description:"",
-price:"",
-image:null as File | null
-})
+  const [newFood, setNewFood] = useState(initialState)
+
+  const [showModal, setShowModal] = useState(false)
 
 const [previewAdd,setPreviewAdd]=useState<string | null>(null)
 
@@ -341,10 +343,37 @@ setPreviewImage(null)
 
 }
 
+const handleCancel = () => {
+  setNewFood(initialState)
+  setShowModal(false)
+}
+
+const openModal = () => {
+  setNewFood(initialState)
+  setShowModal(true)
+}
+
 const addFood = async () => {
 
-  if (!newFood.name) {
+  if (!newFood.name.trim()) {
     alert("名前を入力してください")
+    return
+  }
+
+  if (!newFood.price || isNaN(Number(newFood.price))) {
+    alert("価格を正しく入力してください")
+    return
+  }
+
+  const exists = foods.some(f =>
+    f.name.trim().toLowerCase() === newFood.name.trim().toLowerCase() &&
+    f.description.trim().toLowerCase() === newFood.description.trim().toLowerCase() &&
+    Number(f.price) === Number(newFood.price) &&
+    f.foodCategory === newFood.category
+  )
+
+  if (exists) {
+    alert("同じ商品が既に存在します")
     return
   }
 
@@ -368,8 +397,8 @@ const addFood = async () => {
   await addDoc(collection(db, "menu_foods"), {
 
     name: newFood.name,
-    name_en: newFood.name_en,
-    foodCategory: newFood.foodCategory,
+    name_en: newFood.englishName,
+    foodCategory: newFood.category,
     description: newFood.description,
     price: Number(newFood.price),
     imageUrl,
@@ -378,7 +407,9 @@ const addFood = async () => {
 
   })
 
-  setShowAddModal(false)
+  setNewFood(initialState)
+  setPreviewAdd(null)
+  setShowModal(false)
   location.reload()
 }
 
@@ -745,7 +776,7 @@ flexWrap:"wrap"
 
 <button
 style={{background:"#7b5a36",color:"#fff",padding:"8px 16px"}}
-onClick={() => setShowAddModal(true)}
+onClick={openModal}
 >
 フード登録
 </button>
@@ -1070,7 +1101,7 @@ setPreviewImage(null)
 
 )}
 
-{showAddModal && (
+{showModal && (
 
 <div
 style={{
@@ -1106,16 +1137,16 @@ style={{width:"100%"}}
 
 <label>英語名</label>
 <input
-value={newFood.name_en}
-onChange={(e)=>setNewFood({...newFood,name_en:e.target.value})}
+value={newFood.englishName}
+onChange={(e)=>setNewFood({...newFood,englishName:e.target.value})}
 style={{width:"100%"}}
 />
 
 <label>カテゴリー</label>
 
 <select
-value={newFood.foodCategory}
-onChange={(e)=>setNewFood({...newFood,foodCategory:e.target.value})}
+value={newFood.category}
+onChange={(e)=>setNewFood({...newFood,category:e.target.value})}
 style={{width:"100%"}}
 >
 
@@ -1184,7 +1215,7 @@ justifyContent:"space-between"
 }}
 >
 
-<button onClick={()=>setShowAddModal(false)}>
+<button onClick={handleCancel}>
 キャンセル
 </button>
 
