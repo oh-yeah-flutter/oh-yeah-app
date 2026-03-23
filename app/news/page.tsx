@@ -12,7 +12,8 @@ updateDoc,
 doc,
 addDoc,
 query,
-orderBy
+orderBy,
+Timestamp
 } from "firebase/firestore"
 
 import {
@@ -30,6 +31,7 @@ title:string
 body:string
 imageUrl?:string
 date:any
+createdAt?:any
 isPublished:boolean
 }
 
@@ -148,6 +150,7 @@ const load = async () => {
       body:data.body||"",
       imageUrl:data.imageUrl||"",
       date:data.date?.toDate?.() || null,
+      createdAt:data.createdAt?.toDate?.() || null,
       isPublished:data.isPublished ?? true
     }
 
@@ -263,13 +266,17 @@ const addNews = async () => {
     imageUrl = await processImage(newImageFile)
   }
 
+  const selectedDate = new Date(publishDate)
+
   await addDoc(collection(db,"news"),{
 
     title:newNews.title,
     body:newNews.body,
     imageUrl:imageUrl,
     isPublished:newNews.isPublished,
-    date:new Date()
+    createdAt: new Date(),
+    date: selectedDate,
+    publishAt: Timestamp.fromDate(selectedDate)
 
   })
 
