@@ -8,13 +8,13 @@ exports.sendNewsNotification = functions.firestore
   .onCreate(async (snap, context) => {
     const newsData = snap.data();
 
-    const title = newsData.title || "新しいお知らせ";
-    const body = newsData.content || "新着ニュースがあります！";
-
     const message = {
       notification: {
-        title: title,
-        body: body,
+        title: "🍺 Oh Yeah!",
+        body: newsData.title || "新着ニュース",
+      },
+      data: {
+        newsId: context.params.newsId,
       },
       topic: "news",
     };

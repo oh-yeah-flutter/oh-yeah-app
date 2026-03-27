@@ -276,6 +276,21 @@ const addNews = async () => {
 
   })
 
+  await fetch("https://fcm.googleapis.com/fcm/send", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "key=あなたのサーバーキー"
+    },
+    body: JSON.stringify({
+      to: "/topics/all",
+      notification: {
+        title: "新着ニュース",
+        body: newNews.title
+      }
+    })
+  });
+
   // リセット
   setShowAdd(false)
   setNewImageFile(null)
